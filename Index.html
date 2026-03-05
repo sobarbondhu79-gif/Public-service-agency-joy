@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PUBLIC SERVICES AGENCY | OFFICIAL PWA</title>
+    
+    <meta name="theme-color" content="#004fb3">
+    <link rel="icon" id="favicon-link" href="https://cdn-icons-png.flaticon.com/512/3534/3534033.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
+        :root { --psa-yellow: #FFD700; --psa-blue: #004fb3; }
+        body { background-color: #f4f6f9; font-family: 'Hind Siliguri', sans-serif; margin: 0; padding-bottom: 100px; }
+        
+        /* Premium Banner */
+        .banner-container { width: 100%; overflow: hidden; height: 170px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); margin: 15px 0; border: 3px solid white; }
+        .banner-slide { display: flex; width: 400%; animation: slide 18s infinite linear; height: 100%; }
+        .slide-unit { width: 25%; position: relative; }
+        .slide-unit img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.5); }
+        @keyframes slide { 0%, 20% { transform: translateX(0); } 25%, 45% { transform: translateX(-25%); } 50%, 70% { transform: translateX(-50%); } 75%, 95% { transform: translateX(-75%); } 100% { transform: translateX(0); } }
+
+        .cat-item { background: white; border-radius: 15px; padding: 15px 5px; text-align: center; border: 1.5px solid #eee; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .cat-item:active { background: var(--psa-blue); color: white; transform: scale(0.9); }
+        .cat-item i { font-size: 26px; color: var(--psa-blue); margin-bottom: 8px; display: block; }
+        .cat-item.active-lang i { color: white; }
+
+        .admin-view { display: none; position: fixed; inset: 0; background: #fff; z-index: 10000; overflow-y: auto; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 11000; align-items: center; justify-content: center; padding: 20px; }
+        
+        /* Install Button Pulse */
+        #install-app-btn { animation: pulse 2s infinite; background: linear-gradient(to right, #004fb3, #007bff); }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 79, 179, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(0, 79, 179, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 79, 179, 0); } }
+    </style>
+</head>
+<body>
+
+    <div class="bg-red-700 text-white flex justify-between items-center px-4 py-1.5 text-[11px] font-bold border-b-2 border-black">
+        <span class="flex items-center gap-1"><i class="fas fa-check-circle"></i> GOVT LICENSED: WB-10-0196452</span>
+        <button onclick="changeLanguage()" class="bg-white text-red-700 px-3 py-0.5 rounded-full shadow-sm uppercase font-black" id="lang-btn">English</button>
+    </div>
+
+    <header class="bg-[#FFD700] p-6 text-center border-b-4 border-blue-900 shadow-xl">
+        <img id="site-logo" src="https://cdn-icons-png.flaticon.com/512/3534/3534033.png" class="w-20 h-20 mx-auto mb-3 bg-white p-2 rounded-3xl shadow-lg border-2 border-blue-900 object-contain">
+        <h1 class="text-3xl font-black text-blue-900 uppercase tracking-tighter" id="site-title">পাবলিক সার্ভিস এজেন্সি</h1>
+        <p class="text-[12px] font-bold text-blue-800 tracking-widest border-t border-blue-300 mt-1 inline-block px-4" id="site-tagline">TRUSTED GOVERNMENT AGENCY</p>
+    </header>
+
+    <div id="install-container" class="hidden px-4 mt-4">
+        <button id="install-app-btn" onclick="installPWA()" class="w-full text-white p-4 rounded-2xl flex items-center justify-between font-bold shadow-lg">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-mobile-alt text-2xl"></i>
+                <span id="install-txt">আমাদের অফিসিয়াল অ্যাপ ইনস্টল করুন</span>
+            </div>
+            <i class="fas fa-download"></i>
+        </button>
+    </div>
+
+    <div class="px-4">
+        <div class="banner-container">
+            <div class="banner-slide">
+                <div class="slide-unit"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600"><div class="absolute inset-0 flex items-center justify-center text-white font-black text-xl px-6 text-center"><span class="b-msg">সেরা দামে জমি ও ফ্ল্যাট বুকিং চলছে</span></div></div>
+                <div class="slide-unit"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600"><div class="absolute inset-0 flex items-center justify-center text-white font-black text-xl px-6 text-center"><span class="b-msg">ব্যবহৃত গাড়ি ও বাইক এর বিশাল মেলা</span></div></div>
+                <div class="slide-unit"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600"><div class="absolute inset-0 flex items-center justify-center text-white font-black text-xl px-6 text-center"><span class="b-msg">সরকারি অনুমোদিত বিশ্বস্ত সার্ভিস সেন্টার</span></div></div>
+                <div class="slide-unit"><img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=600"><div class="absolute inset-0 flex items-center justify-center text-white font-black text-xl px-6 text-center"><span class="b-msg">যেকোনো দরকারে সরাসরি কল করুন আমাদের</span></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-blue-900 text-white py-2.5 px-5 mt-4 font-bold text-sm flex justify-between items-center shadow-lg">
+        <span id="svc-title">প্রয়োজনীয় সার্ভিস বুকিং (১৮টি)</span>
+        <i class="fas fa-th"></i>
+    </div>
+    <div class="grid grid-cols-3 gap-3 p-4" id="services-grid">
+        <script>
+            const services = [
+                {n: "বাসা/রুম", en: "House/Room", i: "fa-home"}, {n: "গাড়ি", en: "Car", i: "fa-car"}, {n: "বাইক", en: "Bike", i: "fa-motorcycle"},
+                {n: "চাকরি", en: "Jobs", i: "fa-briefcase"}, {n: "মোবাইল", en: "Mobile", i: "fa-mobile-alt"}, {n: "ল্যাপটপ", en: "Laptop", i: "fa-laptop"},
+                {n: "জমি", en: "Land", i: "fa-map-marked-alt"}, {n: "ডাক্তার", en: "Doctor", i: "fa-user-md"}, {n: "ফার্নিচার", en: "Furniture", i: "fa-couch"},
+                {n: "শিক্ষা", en: "Education", i: "fa-graduation-cap"}, {n: "কৃষি", en: "Agriculture", i: "fa-tractor"}, {n: "ইলেক্ট্রিশিয়ান", en: "Electrician", i: "fa-bolt"},
+                {n: "লোন/ঋণ", en: "Loan", i: "fa-hand-holding-usd"}, {n: "অফিস", en: "Office", i: "fa-building"}, {n: "পার্টস", en: "Parts", i: "fa-cogs"},
+                {n: "মার্কেট", en: "Market", i: "fa-store"}, {n: "ভাড়া", en: "Rent", i: "fa-key"}, {n: "অন্যান্য", en: "Others", i: "fa-ellipsis-h"}
+            ];
+            services.forEach(s => {
+                document.write(`
+                    <div class="cat-item" onclick="openSvcForm('${s.n}')">
+                        <i class="fas ${s.i}"></i>
+                        <span class="label" data-bn="${s.n}" data-en="${s.en}">${s.n}</span>
+                    </div>
+                `);
+            });
+        </script>
+    </div>
+
+    <div class="bg-orange-600 text-white py-2.5 px-5 mt-4 font-bold text-sm flex justify-between items-center shadow-lg">
+        <span id="mkt-title">সেরা অফার ও কেনা-বেচা</span>
+        <i class="fas fa-shopping-cart"></i>
+    </div>
+    <div class="p-4 grid grid-cols-1 gap-5" id="market-display">
+        </div>
+
+    <div class="fixed bottom-0 inset-x-0 bg-white border-t flex justify-around py-4 z-[9999] shadow-[0_-5px_15px_rgba(0,0,0,0.1)]">
+        <button onclick="location.reload()" class="text-blue-900 flex flex-col items-center"><i class="fas fa-home text-xl"></i><span class="text-[10px] font-bold">Home</span></button>
+        <a href="tel:03369028728" class="bg-green-600 text-white px-8 py-3 rounded-full font-black -mt-10 border-4 border-white shadow-2xl flex items-center gap-2"><i class="fas fa-phone-alt animate-pulse"></i> CALL</a>
+        <button onclick="document.getElementById('login-modal').style.display='flex'" class="text-gray-400 flex flex-col items-center"><i class="fas fa-user-shield text-xl"></i><span class="text-[10px] font-bold">Admin</span></button>
+    </div>
+
+    <div id="svc-modal" class="modal">
+        <div class="bg-white p-8 rounded-[35px] w-full max-w-sm shadow-2xl border-t-8 border-blue-900">
+            <h2 id="svc-name" class="text-2xl font-black text-blue-900 mb-4 uppercase">SERVICE</h2>
+            <input type="text" id="c-name" placeholder="আপনার নাম" class="w-full border-2 p-4 rounded-2xl mb-3 shadow-inner">
+            <input type="tel" id="c-phone" placeholder="আপনার ফোন নাম্বার" class="w-full border-2 p-4 rounded-2xl mb-3 shadow-inner">
+            <textarea id="c-msg" placeholder="আপনার ঠিকানা ও বিস্তারিত লিখুন..." class="w-full border-2 p-4 rounded-2xl mb-5 h-24 shadow-inner"></textarea>
+            <button onclick="submitSvc()" class="w-full bg-blue-900 text-white py-4 rounded-2xl font-black text-lg">রিকোয়েস্ট পাঠান</button>
+            <button onclick="closeModals()" class="w-full mt-3 text-gray-400 font-bold">বাতিল</button>
+        </div>
+    </div>
+
+    <div id="login-modal" class="modal">
+        <div class="bg-white p-8 rounded-[35px] w-80 text-center shadow-2xl">
+            <h3 class="font-black text-xl mb-5 text-blue-900">ADMIN SECURE ACCESS</h3>
+            <input type="password" id="pin-input" class="w-full border-2 p-4 rounded-2xl mb-4 text-center text-2xl tracking-[10px]" placeholder="••••">
+            <button onclick="doLogin()" class="w-full bg-black text-white py-4 rounded-2xl font-bold">VERIFY PIN</button>
+        </div>
+    </div>
+
+    <div id="admin-view" class="admin-view">
+        <div class="bg-blue-900 text-white p-6 flex justify-between items-center sticky top-0 shadow-lg">
+            <h2 class="font-black">ADMIN MASTER CONTROL</h2>
+            <button onclick="location.reload()" class="bg-red-500 px-4 py-1 rounded-full text-xs font-bold">EXIT</button>
+        </div>
+        
+        <div class="p-5">
+            <div class="bg-blue-50 p-6 rounded-3xl mb-8 border-2 border-dashed border-blue-300">
+                <h3 class="font-bold text-blue-900 mb-4 underline uppercase"><i class="fas fa-image"></i> সাইট লোগো আপডেট করুন</h3>
+                <input type="file" id="logo-file" class="block w-full text-sm text-gray-500 mb-4 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-100 file:text-blue-700 hover:file:bg-blue-200">
+                <button onclick="updateLogo()" id="logo-btn" class="w-full bg-blue-900 text-white py-3 rounded-2xl font-bold">লোগো সেভ করুন</button>
+                <p class="text-[10px] text-gray-500 mt-2 text-center">*এই লোগোটিই অ্যাপ আইকন হিসেবে কাজ করবে</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl mb-8 shadow-md border-2 border-orange-100">
+                <h3 class="font-bold text-orange-700 mb-4 underline uppercase"><i class="fas fa-plus-circle"></i> নতুন প্রোডাক্ট এড করুন</h3>
+                <input type="text" id="p-name" placeholder="আইটেম এর নাম" class="w-full border p-4 mb-3 rounded-2xl">
+                <input type="number" id="p-price" placeholder="দাম (৳)" class="w-full border p-4 mb-3 rounded-2xl">
+                <textarea id="p-desc" placeholder="বিস্তারিত বর্ণনা..." class="w-full border p-4 mb-3 rounded-2xl"></textarea>
+                <input type="file" id="p-file" class="mb-4">
+                <button onclick="uploadItem()" id="up-btn" class="w-full bg-green-600 text-white py-4 rounded-2xl font-black">ডাটাবেসে সেভ করুন</button>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="font-black text-red-600 underline uppercase italic">কাস্টমার রিকোয়েস্ট লিস্ট:</h3>
+                <div id="admin-list" class="space-y-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-storage-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyATxne5IejhbvXQ4nRAI_ggfR1LzSrx1Fo",
+            authDomain: "sasta-bazaar-5a1f6.firebaseapp.com",
+            databaseURL: "https://sasta-bazaar-5a1f6-default-rtdb.firebaseio.com",
+            projectId: "sasta-bazaar-5a1f6",
+            storageBucket: "sasta-bazaar-5a1f6.firebasestorage.app",
+            messagingSenderId: "109171472455",
+            appId: "1:109171472455:web:e1a20952f4bcb56e0a5962"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const storage = firebase.storage();
+        let lang = 'bn';
+        let isAdmin = false;
+
+        // PWA Install Logic
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('install-container').classList.remove('hidden');
+        });
+
+        async function installPWA() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    document.getElementById('install-container').classList.add('hidden');
+                }
+                deferredPrompt = null;
+            }
+        }
+
+        // Language Toggle
+        function changeLanguage() {
+            lang = (lang === 'bn') ? 'en' : 'bn';
+            document.getElementById('lang-btn').innerText = (lang === 'bn') ? 'English' : 'বাংলা';
+            document.getElementById('site-title').innerText = (lang === 'bn') ? 'পাবলিক সার্ভিস এজেন্সি' : 'Public Services Agency';
+            document.getElementById('svc-title').innerText = (lang === 'bn') ? 'প্রয়োজনীয় সার্ভিস বুকিং (১৮টি)' : 'Service Bookings (18 Categories)';
+            document.getElementById('mkt-title').innerText = (lang === 'bn') ? 'সেরা অফার ও কেনা-বেচা' : 'Best Offers & Marketplace';
+            document.getElementById('install-txt').innerText = (lang === 'bn') ? 'আমাদের অফিসিয়াল অ্যাপ ইনস্টল করুন' : 'Install Our Official App';
+            document.querySelectorAll('.label').forEach(el => el.innerText = el.getAttribute('data-' + lang));
+            const banners = (lang === 'bn') ? 
+                ["সেরা দামে জমি ও ফ্ল্যাট বুকিং চলছে", "ব্যবহৃত গাড়ি ও বাইক এর বিশাল মেলা", "সরকারি অনুমোদিত বিশ্বস্ত সার্ভিস সেন্টার", "যেকোনো দরকারে সরাসরি কল করুন আমাদের"] :
+                ["Land & Flat Booking Started", "Used Car & Bike Market", "Govt Licensed Trusted Service", "Call Us For Any Inquiry"];
+            document.querySelectorAll('.b-msg').forEach((el, i) => el.innerText = banners[i]);
+        }
+
+        function closeModals() { document.querySelectorAll('.modal').forEach(m => m.style.display='none'); }
+
+        function doLogin() {
+            if(document.getElementById('pin-input').value === "787648255") {
+                isAdmin = true;
+                document.getElementById('admin-view').style.display = 'block';
+                closeModals();
+                fetchAdminData();
+            } else { alert("WRONG PIN!"); }
+        }
+
+        // Dynamic Logo Management
+        async function updateLogo() {
+            const file = document.getElementById('logo-file').files[0];
+            if(!file) return alert("Select a logo file!");
+            const btn = document.getElementById('logo-btn');
+            btn.innerText = "Saving Logo...";
+            
+            const ref = storage.ref('settings/site-logo');
+            await ref.put(file);
+            const url = await ref.getDownloadURL();
+            await db.collection("settings").doc("logo").set({url: url});
+            alert("Logo Updated Globally!");
+            location.reload();
+        }
+
+        function syncLogo() {
+            db.collection("settings").doc("logo").onSnapshot(doc => {
+                if(doc.exists()) {
+                    const url = doc.data().url;
+                    document.getElementById('site-logo').src = url;
+                    document.getElementById('favicon-link').href = url;
+                }
+            });
+        }
+
+        // Service Inquiry
+        let curSvc = "";
+        function openSvcForm(name) {
+            curSvc = name;
+            document.getElementById('svc-name').innerText = name;
+            document.getElementById('svc-modal').style.display = 'flex';
+        }
+
+        async function submitSvc() {
+            const n = document.getElementById('c-name').value;
+            const p = document.getElementById('c-phone').value;
+            const m = document.getElementById('c-msg').value;
+            if(!n || !p) return alert("Required!");
+            await db.collection("requests").add({
+                type: "SERVICE", item: curSvc, name: n, phone: p, msg: m, time: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            alert("Sent! We will call you soon.");
+            closeModals();
+        }
+
+        // Market Logic
+        async function uploadItem() {
+            const file = document.getElementById('p-file').files[0];
+            const name = document.getElementById('p-name').value;
+            const price = document.getElementById('p-price').value;
+            const desc = document.getElementById('p-desc').value;
+            if(!file || !name) return alert("Fill all!");
+            
+            const btn = document.getElementById('up-btn');
+            btn.disabled = true; btn.innerText = "Uploading...";
+
+            const ref = storage.ref('market/' + Date.now());
+            await ref.put(file);
+            const url = await ref.getDownloadURL();
+            await db.collection("market").add({
+                name, price, desc, img: url, time: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            alert("Item Listed!");
+            location.reload();
+        }
+
+        function fetchMarket() {
+            db.collection("market").orderBy("time", "desc").onSnapshot(snap => {
+                const box = document.getElementById('market-display');
+                box.innerHTML = "";
+                snap.forEach(doc => {
+                    const d = doc.data();
+                    box.innerHTML += `
+                        <div class="bg-white rounded-3xl shadow-md overflow-hidden border border-gray-100 flex h-40">
+                            <img src="${d.img}" class="w-2/5 h-full object-cover">
+                            <div class="p-4 w-3/5 flex flex-col justify-between">
+                                <div><h4 class="font-black text-blue-900 text-sm leading-tight">${d.name}</h4><p class="text-green-600 font-black text-lg">৳ ${d.price}</p></div>
+                                <div class="flex gap-2">
+                                    <button onclick="buyNow('${d.name}')" class="bg-blue-900 text-white text-[10px] font-bold px-4 py-2 rounded-xl">BUY NOW</button>
+                                    ${isAdmin ? `<button onclick="delItem('${doc.id}')" class="text-red-400 text-xs"><i class="fas fa-trash"></i></button>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            });
+        }
+
+        function buyNow(name) {
+            curSvc = "PRODUCT: " + name;
+            document.getElementById('svc-name').innerText = "ORDER PRODUCT";
+            document.getElementById('svc-modal').style.display = 'flex';
+        }
+
+        function fetchAdminData() {
+            db.collection("requests").orderBy("time", "desc").onSnapshot(snap => {
+                const list = document.getElementById('admin-list');
+                list.innerHTML = "";
+                snap.forEach(doc => {
+                    const r = doc.data();
+                    list.innerHTML += `
+                        <div class="bg-white p-5 rounded-3xl border-l-8 ${r.type==='SERVICE'?'border-blue-900':'border-orange-500'} shadow-sm relative">
+                            <p class="font-black text-xs text-blue-700">${r.type} - ${r.item}</p>
+                            <p class="text-sm font-bold">${r.name}</p>
+                            <p class="text-sm">Phone: <a href="tel:${r.phone}" class="text-blue-600 underline">${r.phone}</a></p>
+                            <p class="text-[10px] text-gray-500 italic mt-1">${r.msg || ''}</p>
+                            <button onclick="delReq('${doc.id}')" class="absolute top-2 right-2 text-red-200"><i class="fas fa-trash"></i></button>
+                        </div>
+                    `;
+                });
+            });
+        }
+
+        function delItem(id) { if(confirm("Delete product?")) db.collection("market").doc(id).delete(); }
+        function delReq(id) { if(confirm("Delete inquiry?")) db.collection("requests").doc(id).delete(); }
+
+        syncLogo();
+        fetchMarket();
+    </script>
+</body>
+</html>
